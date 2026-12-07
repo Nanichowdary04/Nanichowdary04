@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="150" viewBox="0 0 990 150" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">
+<style>
+.role{opacity:0;fill:#0a3069;animation:role 12s steps(40,end) infinite}
+.cursor{fill:#953800;animation:blink 1s steps(1,end) infinite}
+@keyframes role{0%{opacity:1;clip-path:inset(0 100% 0 0)}12%{clip-path:inset(0 0 0 0)}30%{opacity:1;clip-path:inset(0 0 0 0)}33%,100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.role,.cursor{animation:none}.role:first-of-type{opacity:1}}
+</style>
+<rect width="990" height="150" rx="15" fill="#f6f8fa"/>
+<text x="40" y="44" font-size="13px" fill="#c2cfde">// navaneeth@bethini:~$ whoami</text>
+<text x="40" y="88" font-size="36px" font-weight="700" fill="#24292f">Navaneeth Bethini</text>
+<text x="40" y="122" font-size="17px" fill="#953800">&gt;</text>
+<text class="role" x="60" y="122" font-size="17px" style="animation-delay:0s">Building AI agents that operate the browser</text>
+<text class="role" x="60" y="122" font-size="17px" style="animation-delay:4s">Writing real-time spatial audio in C++</text>
+<text class="role" x="60" y="122" font-size="17px" style="animation-delay:8s">Shipping Windows tools in C#</text>
+<text x="950" y="44" font-size="13px" text-anchor="end" fill="#c2cfde">Hyderabad, India · open to internships</text>
+<circle cx="950" cy="84" r="5" fill="#3fb950"/>
+<text x="936" y="89" font-size="13px" text-anchor="end" fill="#24292f">Software Developer / AI Engineer</text>
+<rect class="cursor" x="944" y="110" width="9" height="16"/>
+</svg>
