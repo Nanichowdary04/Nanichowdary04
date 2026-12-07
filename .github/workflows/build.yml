@@ -27,5 +27,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dark_mode.svg light_mode.svg stats.json
+          git add dark_mode.svg light_mode.svg header_dark.svg header_light.svg stats.json
           git diff --cached --quiet || { git commit -m "Update profile stats" && git push; }

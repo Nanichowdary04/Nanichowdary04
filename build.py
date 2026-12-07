@@ -203,18 +203,8 @@ def render(theme: str, stats: dict) -> str:
         "@keyframes blink{50%{opacity:0}}",
         "@media (prefers-reduced-motion:reduce){.d,.ln{animation:none;opacity:1}.cursor{animation:none}}",
         "</style>",
-        "<defs>",
-        # a band of light that sweeps down through the dotted portrait, forever
-        f'<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{height}">',
-        f'<stop offset="0" stop-color="{t["ascii"]}"/><stop offset="0.40" stop-color="{t["ascii"]}"/>',
-        f'<stop offset="0.5" stop-color="{t["shine"]}"/>',
-        f'<stop offset="0.60" stop-color="{t["ascii"]}"/><stop offset="1" stop-color="{t["ascii"]}"/>',
-        f'<animateTransform attributeName="gradientTransform" type="translate" from="0 -{height}" to="0 {height}" '
-        'dur="6s" begin="1.8s" repeatCount="indefinite"/>',
-        "</linearGradient>",
-        "</defs>",
         f'<rect class="bg" width="{width}" height="{height}" rx="15"/>',
-        f'<g fill="url(#shine)" font-size="{art_fs}px">',
+        f'<g fill="{t["ascii"]}" font-size="{art_fs}px">',
     ]
     # One element per dot so each can land on its own; positions come from the grid, not the font,
     # so the picture stays aligned whatever monospace font the viewer has.
@@ -241,11 +231,49 @@ def render(theme: str, stats: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+ROLES = ["Building AI agents that operate the browser", "Writing real-time spatial audio in C++",
+         "Shipping Windows tools in C#"]
+
+
+def render_header(theme: str) -> str:
+    """Banner: name, a prompt that types out each role in turn, plain flat colours."""
+    t = THEMES[theme]
+    w, h, cycle = 990, 150, 4 * len(ROLES)
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">',
+        "<style>",
+        f".role{{opacity:0;fill:{t['value']};animation:role {cycle}s steps(40,end) infinite}}",
+        f".cursor{{fill:{t['key']};animation:blink 1s steps(1,end) infinite}}",
+        # each role types in, holds, then clears; the next starts 4s later
+        "@keyframes role{0%{opacity:1;clip-path:inset(0 100% 0 0)}12%{clip-path:inset(0 0 0 0)}30%{opacity:1;clip-path:inset(0 0 0 0)}"
+        "33%,100%{opacity:0}}",
+        "@keyframes blink{50%{opacity:0}}",
+        "@media (prefers-reduced-motion:reduce){.role,.cursor{animation:none}.role:first-of-type{opacity:1}}",
+        "</style>",
+        f'<rect width="{w}" height="{h}" rx="15" fill="{t["bg"]}"/>',
+        f'<text x="40" y="44" font-size="13px" fill="{t["dots"]}">// navaneeth@bethini:~$ whoami</text>',
+        f'<text x="40" y="88" font-size="36px" font-weight="700" fill="{t["text"]}">Navaneeth Bethini</text>',
+        f'<text x="40" y="122" font-size="17px" fill="{t["key"]}">&gt;</text>',
+    ]
+    for i, role in enumerate(ROLES):
+        out.append(f'<text class="role" x="60" y="122" font-size="17px" style="animation-delay:{i * 4}s">{escape(role)}</text>')
+    out += [
+        f'<text x="{w - 40}" y="44" font-size="13px" text-anchor="end" fill="{t["dots"]}">Hyderabad, India · open to internships</text>',
+        f'<circle cx="{w - 40}" cy="84" r="5" fill="#3fb950"/>',
+        f'<text x="{w - 54}" y="89" font-size="13px" text-anchor="end" fill="{t["text"]}">Software Developer / AI Engineer</text>',
+        f'<rect class="cursor" x="{w - 46}" y="110" width="9" height="16"/>',
+        "</svg>",
+    ]
+    return "\n".join(out) + "\n"
+
+
 def main() -> None:
     stats = load_stats()
     for theme in THEMES:
         (ROOT / f"{theme}_mode.svg").write_text(render(theme, stats), encoding="utf-8")
-    print("built dark_mode.svg + light_mode.svg", stats)
+        (ROOT / f"header_{theme}.svg").write_text(render_header(theme), encoding="utf-8")
+    print("built dark_mode.svg + light_mode.svg + header_*.svg", stats)
 
 
 if __name__ == "__main__":
