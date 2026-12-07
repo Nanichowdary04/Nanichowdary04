@@ -10,16 +10,8 @@
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.d,.ln{animation:none;opacity:1}.cursor{animation:none}}
 </style>
-<defs>
-<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="570">
-<stop offset="0" stop-color="#424a53"/><stop offset="0.40" stop-color="#424a53"/>
-<stop offset="0.5" stop-color="#0969da"/>
-<stop offset="0.60" stop-color="#424a53"/><stop offset="1" stop-color="#424a53"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 -570" to="0 570" dur="6s" begin="1.8s" repeatCount="indefinite"/>
-</linearGradient>
-</defs>
 <rect class="bg" width="990" height="570" rx="15"/>
-<g fill="url(#shine)" font-size="11px">
+<g fill="#424a53" font-size="11px">
 <text class="d" x="214.0" y="43" style="animation-delay:0.32s;--dx:-7px">=</text>
 <text class="d" x="220.6" y="43" style="animation-delay:0.45s;--dx:-9px">=</text>
 <text class="d" x="227.2" y="43" style="animation-delay:0.41s;--dx:-3px">=</text>
@@ -1635,7 +1627,7 @@
 <text class="ln" x="476" y="394" xml:space="preserve" style="animation-delay:1.61s"><tspan class="cc">. </tspan><tspan class="key">Portfolio</tspan><tspan class="text">:</tspan><tspan class="cc"> ...................... </tspan><tspan class="value">nanichowdary04.github.io</tspan></text>
 <text class="ln" x="476" y="434" xml:space="preserve" style="animation-delay:1.75s"><tspan class="text">- GitHub Stats </tspan><tspan class="cc">—————————————————————————————————————————————</tspan></text>
 <text class="ln" x="476" y="454" xml:space="preserve" style="animation-delay:1.82s"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan><tspan class="text">:</tspan><tspan class="cc"> .. </tspan><tspan class="value">15 {Contributed: 0}</tspan><tspan class="text"> | </tspan><tspan class="key">Stars</tspan><tspan class="text">:</tspan><tspan class="cc"> .................. </tspan><tspan class="value">0</tspan></text>
-<text class="ln" x="476" y="474" xml:space="preserve" style="animation-delay:1.89s"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan><tspan class="text">:</tspan><tspan class="cc"> .............. </tspan><tspan class="value">43</tspan><tspan class="text"> | </tspan><tspan class="key">Followers</tspan><tspan class="text">:</tspan><tspan class="cc"> .............. </tspan><tspan class="value">1</tspan></text>
+<text class="ln" x="476" y="474" xml:space="preserve" style="animation-delay:1.89s"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan><tspan class="text">:</tspan><tspan class="cc"> .............. </tspan><tspan class="value">44</tspan><tspan class="text"> | </tspan><tspan class="key">Followers</tspan><tspan class="text">:</tspan><tspan class="cc"> .............. </tspan><tspan class="value">1</tspan></text>
 <text class="ln" x="476" y="494" xml:space="preserve" style="animation-delay:1.96s"><tspan class="cc">. </tspan><tspan class="key">Contributions (last year)</tspan><tspan class="text">:</tspan><tspan class="cc"> ............................ </tspan><tspan class="value">58</tspan></text>
 <text class="ln" x="476" y="534" xml:space="preserve" style="animation-delay:2.10s"><tspan class="value">navaneeth@bethini</tspan><tspan class="text">:</tspan><tspan class="key">~</tspan><tspan class="text">$ </tspan><tspan class="cursor">▋</tspan></text>
 </svg>
